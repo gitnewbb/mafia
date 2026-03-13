@@ -1,0 +1,275 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Noto+Sans+KR:wght@400;700&display=swap');
+
+:root {
+  --bg-color: #0f172a; /* 아주 어두운 슬레이트 블루 */
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent-neon: #38bdf8;
+  --accent-mafia: #ef4444; /* 붉은색 */
+  --accent-police: #3b82f6; /* 파란색 */
+  --accent-doctor: #22c55e; /* 녹색 */
+  --accent-citizen: #a8a29e; /* 회색빛 */
+  
+  --panel-bg: #1e293b;
+  --border-radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Outfit', 'Noto Sans KR', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 480px; /* 모바일 대응 세로형 UI 베이스 */
+  height: 100vh;
+  background-color: var(--panel-bg);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+/* 네온 버튼 공통 */
+.btn {
+  background: transparent;
+  color: var(--accent-neon);
+  border: 2px solid var(--accent-neon);
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  outline: none;
+}
+
+.btn:hover {
+  background: var(--accent-neon);
+  color: #fff;
+  box-shadow: 0 0 15px var(--accent-neon);
+}
+
+.btn:disabled {
+  border-color: var(--text-muted);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.btn:disabled:hover {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* 입력 폼 */
+.input-field {
+  width: 100%;
+  padding: 14px;
+  background-color: rgba(0,0,0,0.2);
+  border: 1px solid var(--text-muted);
+  border-radius: var(--border-radius);
+  color: #fff;
+  font-size: 1rem;
+  margin-bottom: 16px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.input-field:focus {
+  border-color: var(--accent-neon);
+}
+
+/* 로비 & 홈 */
+.home-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 32px;
+  text-align: center;
+}
+
+.title {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 2rem;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
+}
+
+.title span {
+  color: var(--accent-mafia);
+}
+
+/* 카드 UI 디자인 */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.player-card {
+  background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 16px 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.player-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: 16px;
+  box-shadow: inset 0 0 20px rgba(255,255,255,0);
+  transition: all 0.3s;
+}
+
+.player-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255,255,255,0.3);
+}
+
+.player-card.selected {
+  border-color: var(--accent-neon);
+  background: rgba(56, 189, 248, 0.15);
+}
+
+.player-card.selected::before {
+  box-shadow: inset 0 0 20px rgba(56, 189, 248, 0.4);
+}
+
+.card-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.card-status {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* 채팅 영역 등 모바일 스크롤러블 최적화 */
+.scroller {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 사망자 시각화 */
+.player-card.dead {
+  filter: grayscale(1) opacity(0.5);
+  cursor: not-allowed;
+  border-color: #475569 !important;
+}
+
+.dead-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-15deg);
+  border: 2px solid var(--accent-mafia);
+  color: var(--accent-mafia);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+  pointer-events: none;
+}
+
+/* 직업 공개 오버레이 */
+.role-reveal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: black;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  animation: fadeOut 1s forwards 3s;
+}
+
+.role-reveal-content {
+  text-align: center;
+  animation: zoomShake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+.role-reveal-title {
+  font-size: 1.5rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.role-reveal-name {
+  font-size: 4rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 10px;
+  text-shadow: 0 0 20px currentColor;
+}
+
+@keyframes zoomShake {
+  0% { transform: scale(0.5); opacity: 0; }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* 타이머 및 라운드 표시 */
+.game-info-badge {
+  background: rgba(0,0,0,0.6);
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.1);
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 로그 패널 */
+.log-panel {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 12px 16px;
+  max-height: 120px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.log-panel .scroller::-webkit-scrollbar {
+  width: 4px;
+}
+
+.log-panel .scroller::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
